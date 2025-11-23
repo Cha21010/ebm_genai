@@ -1,0 +1,30 @@
+[project]
+name = "ebm-genai"
+version = "0.1.0"
+description = "Energy-Based Models + Diffusion + GAN API"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+
+dependencies = [
+    "fastapi[standard]>=0.121.2",
+
+    # ---- Shared scientific stack ----
+    # NumPy 2.x causes PyTorch 2.2.2 warnings on macOS → force <2
+    "numpy<2",
+    "matplotlib>=3.8.0",
+    "pillow>=10.2.0",
+    "uvicorn>=0.30.0",
+
+    # ======================================================
+    # 🔥 TORCH MATRIX (macOS local dev vs Linux Docker)
+    # ======================================================
+
+    # --- macOS (Intel + ARM) — local development ---
+    # Torch 2.2.2 has working wheels for macOS x86_64 & arm64.
+    "torch==2.2.2; sys_platform == 'darwin'",
+    "torchvision==0.17.2; sys_platform == 'darwin'",
+
+    # --- Linux (Docker) — deployment & training ---
+    "torch==2.3.1; sys_platform == 'linux'",
+    "torchvision==0.18.1; sys_platform == 'linux'",
+]

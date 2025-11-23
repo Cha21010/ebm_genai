@@ -1,0 +1,37 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+.DS_Store
+.env
+*.log
+
+# --- Data ---
+data/
+*.jpg
+*.png
+*.jpeg
+
+# --- Build & dependency caches ---
+*.egg-info/
+dist/
+build/
+.cache/
+__pycache__/
+*.pt
+*.ckpt
+
+# --- Git & IDE metadata ---
+.git/
+.gitignore
+.vscode/
+.idea/
+*.swp
+
+# --- Other local-only or sensitive files ---
+docker-compose.yml
+*.ipynb
+*.mp4
+*.pdf
